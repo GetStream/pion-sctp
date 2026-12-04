@@ -7969,6 +7969,12 @@ func TestAssociationSNAP(t *testing.T) {
 	// The context only controls setup; established associations remain usable.
 	cancel()
 
+	// Each side expects the Initiate Tag it advertised, which is the tag the peer writes.
+	assert.Equal(t, binary.BigEndian.Uint32(initA[4:]), assocA.myVerificationTag)
+	assert.Equal(t, binary.BigEndian.Uint32(initB[4:]), assocB.myVerificationTag)
+	assert.Equal(t, assocA.myVerificationTag, assocB.peerVerificationTag)
+	assert.Equal(t, assocB.myVerificationTag, assocA.peerVerificationTag)
+
 	const si uint16 = 1
 	const msg = "SNAP is snappy"
 

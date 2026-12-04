@@ -933,6 +933,8 @@ func (a *Association) initWithOutOfBandTokens(localInit *chunkInit, remoteInit *
 	localExtensions := getSupportedExtensions(localInit.params)
 	a.localInterleaving = localExtensions.interleaving
 	a.setPeerInit(&remoteInit.chunkInitCommon)
+	// The peer writes the Initiate Tag of our sctp-init as the verification tag.
+	a.myVerificationTag = localInit.initiateTag
 
 	a.ssthresh = a.RWND()
 
